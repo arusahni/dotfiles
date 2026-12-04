@@ -20,7 +20,18 @@ return {
     dependencies = { "kyazdani42/nvim-web-devicons" },
     opts = {
         sections = {
-            lualine_b = { "diff" },
+            lualine_b = {
+                {
+                    "diff",
+                    -- Reuse gitsigns' counts instead of lualine running git diff
+                    source = function()
+                        local s = vim.b.gitsigns_status_dict
+                        if s then
+                            return { added = s.added, modified = s.changed, removed = s.removed }
+                        end
+                    end,
+                },
+            },
             lualine_c = {
                 {
                     "filename",
