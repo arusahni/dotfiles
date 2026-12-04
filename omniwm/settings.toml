@@ -181,16 +181,16 @@ red = 0.3
 
 [quakeTerminal]
 animationDuration = 0.2
-autoHide = false
-backgroundBlurRadius = 0
-backgroundEffect = "standardBlur"
+autoHide = true
+backgroundBlurRadius = 20
+backgroundEffect = "glassRegular"
 enabled = true
-heightPercent = 50.0
+heightPercent = 40.0
 monitorMode = "focusedWindow"
-opacity = 1.0
-position = "center"
+opacity = 0.55
+position = "top"
 provider = "ghostty"
-widthPercent = 50.0
+widthPercent = 40.0
 
 [routing]
 arrangements = []
@@ -1172,7 +1172,7 @@ binding = "Unassigned"
 id = "toggleHiddenBarPanel"
 
 [[hotkeys]]
-binding = "Option+Grave"
+binding = "F12"
 id = "toggleQuakeTerminal"
 
 [[hotkeys]]
