@@ -58,3 +58,10 @@ fi
 if (( $+commands[xh] )); then
     alias httpie='>&2 echo Using "xh" instead!; nocorrect xh '
 fi
+
+if (( $+commands[kitten] )); then
+  # Auto print an image
+  alias -s png="kitten icat"
+  alias -s svg="kitten icat"
+  alias -s jpg="kitten icat"
+fi
