@@ -1,5 +1,5 @@
 local function lsp_attach(client, bufnr)
-    if client.supports_method "textDocument/documentHighlight" then
+    if client:supports_method "textDocument/documentHighlight" then
         local group = vim.api.nvim_create_augroup("lsp_document_highlight", { clear = true })
         vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
             group = group,
@@ -12,10 +12,6 @@ local function lsp_attach(client, bufnr)
             callback = vim.lsp.buf.clear_references,
         })
     end
-    vim.lsp.handlers['textDocument/signatureHelp'] = vim.lsp.with(
-        vim.lsp.handlers['signature_help'],
-        { border = 'single', close_events = { "CursorMoved", "BufHidden", "InsertCharPre" } }
-    )
 end
 
 return {
@@ -156,7 +152,7 @@ return {
         },
         config = function(_, _)
             -- Comment this out for debugging
-            vim.lsp.set_log_level("off")
+            vim.lsp.log.set_level("off")
             local inlay = require("plugins.lspconfig.inlay").setup()
             require("mason").setup({})
             require("mason-lspconfig").setup({
