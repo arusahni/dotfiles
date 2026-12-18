@@ -57,6 +57,7 @@ return {
                 nerd_font_variant = "mono"
             },
             completion = {
+                list = { selection = { preselect = false } },
                 documentation = {
                     auto_show = true,
                     window = { border = "single" }
