@@ -8,19 +8,9 @@ elif [[ "$unamestr" == 'Darwin' ]]; then
     platform='osx'
 fi
 
-export $platform
+export platform
 
-if [[ "$platform" == 'osx' ]]; then
-    terminal=$(ps -o 'comm=' -p $(ps -o 'ppid=' -p $$))
-else
-    terminal=$(ps -o 'cmd=' -p $(ps -o 'ppid=' -p $$))
-fi
-wezterm="wezterm"
-if [[ "$terminal" =~ .*"$wezterm".* ]]; then
-    export TERM=wezterm
-elif [[ "$TERM" == "xterm-ghostty" ]]; then
-    # Do nothing, pass it through
-else
+if ! tput -T "$TERM" longname >/dev/null 2>&1; then
     export TERM="xterm-256color"
 fi
 export PATH="$HOME/.cargo/bin:$HOME/.local/npm/bin:$HOME/.local/bin:$PATH:/usr/local/bin:/usr/local/sbin:/bin:/sbin:/usr/bin:/usr/sbin"
