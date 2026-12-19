@@ -640,7 +640,7 @@ environment {
     //  See: https://github.com/YaLTeR/niri/wiki/Xwayland
     DISPLAY ":1"
     // Force theming for QT apps
-    QT_STYLE_OVERRIDE "kvantum"
+    // QT_STYLE_OVERRIDE "kvantum"
     // Set Noctalia PAM service for fingerprint support
     NOCTALIA_PAM_SERVICE: "noctalia"
 }
