@@ -43,7 +43,7 @@
   "outline.nvim": { "branch": "main", "commit": "d8e48fe265fa9c33364809bf9cf32a1f032a8ac1" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "polar.vim": { "branch": "main", "commit": "0a4bc09d5a542f62ce97b9135b55793b09ecdfe7" },
-  "rustaceanvim": { "branch": "main", "commit": "047f9c9d8cd2861745eb9de6c1570ee0875aa795" },
+  "rustaceanvim": { "branch": "main", "commit": "df10b902a13c4dc4283370c8b1f894dee52c4c7f" },
   "schemastore.nvim": { "branch": "main", "commit": "2af1680d9c054f10ce9ebc1f28443178c2b5fcbf" },
   "statuscol.nvim": { "branch": "main", "commit": "887b8a03ea3804628505c9002fd07bd06a3db2e0" },
   "targets.vim": { "branch": "master", "commit": "6325416da8f89992b005db3e4517aaef0242602e" },

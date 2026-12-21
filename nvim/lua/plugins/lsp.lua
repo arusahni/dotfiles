@@ -113,7 +113,7 @@ return {
             -- { "simrat39/rust-tools.nvim" },
             {
                 "mrcjkb/rustaceanvim",
-                version = '^4', -- Recommended
+                version = '^9',
                 lazy = false,   -- This plugin is already lazy
             },
             {
