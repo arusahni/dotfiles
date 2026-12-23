@@ -23,9 +23,17 @@ return {
             local config = {
                 runner = "gotestsum", -- Optional, but recommended
             }
+            local rust = require("neotest-rust")
+            local rust_results = rust.results
+            rust.results = function(spec, result, tree)
+                -- The adapter uses position_id when nextest produces no JUnit report.
+                -- File and directory runs can leave it nil (for example, on a build failure).
+                spec.context.position_id = spec.context.position_id or tree:data().id
+                return rust_results(spec, result, tree)
+            end
             require("neotest").setup({
                 adapters = {
-                    require("neotest-rust"),
+                    rust,
                     require("neotest-vitest"),
                     require("neotest-golang")(config)
                 }
