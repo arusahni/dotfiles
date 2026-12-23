@@ -106,7 +106,6 @@ return {
 
             -- LSP customizations
             { "j-hui/fidget.nvim",             tag = "v1.4.5" },
-            { "MysticalDevil/inlay-hints.nvim" },
             { "tamago324/nlsp-settings.nvim" },
 
             -- Language customizations
@@ -154,7 +153,6 @@ return {
         config = function(_, _)
             -- Comment this out for debugging
             vim.lsp.log.set_level("off")
-            local inlay = require("plugins.lspconfig.inlay").setup()
             require("mason").setup({})
             require("mason-lspconfig").setup({
                 ensure_installed = {
@@ -179,8 +177,8 @@ return {
             })
             require("plugins.lspconfig.fidget")
             require("plugins.lspconfig.lua").setup()
-            require("plugins.lspconfig.typescript").setup({ inlay = inlay })
-            require("plugins.lspconfig.rust").setup({ inlay = inlay })
+            require("plugins.lspconfig.typescript").setup()
+            require("plugins.lspconfig.rust").setup()
             require("plugins.lspconfig.json").setup()
             require("plugins.lspconfig.null").setup()
             local nlspsettings = require("nlspsettings")

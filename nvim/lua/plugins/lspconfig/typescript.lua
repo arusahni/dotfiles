@@ -1,6 +1,6 @@
 local M = {}
 
-function M.setup(_settings)
+function M.setup()
     vim.lsp.config("ts_ls", {
         settings = {
             javascript = {
